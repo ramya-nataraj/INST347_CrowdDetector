@@ -1,4 +1,5 @@
 import json
+import logging
 import azure.functions as func
 from best_time import bp as best_time_bp  # Daanial: import best-time endpoint
 from cosmos_store import fetch_stores, get_cosmos_container, upsert_crowd_result
@@ -43,3 +44,25 @@ def crowd_detection_timer(myTimer: func.TimerRequest) -> None:
             # 2. Build payload with crowd_percent and upsert into Cosmos DB
         finally:
             cleanup_temp_image(frame_path)
+
+@app.route(route="stores/{id}/best-times", methods=["GET"])
+def get_store_best_times(req: func.HttpRequest) -> func.HttpResponse:
+    store_id = req.route_params.get("id")
+    if not store_id:
+        return func.HttpResponse(
+            json.dumps({"error": "Missing store id"}),
+            status_code=400,
+            mimetype="application/json",
+        )
+
+    # Replace with Cosmos DB lookup / crowd-percentage aggregation for store_id
+    payload = {
+        "store_id": store_id,
+        "best_times": ["09:00", "10:00", "20:00"],
+        "status": "ok",
+    }
+    return func.HttpResponse(
+        json.dumps(payload),
+        status_code=200,
+        mimetype="application/json",
+    )

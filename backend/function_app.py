@@ -27,14 +27,19 @@ def get_stores(req: func.HttpRequest) -> func.HttpResponse:
 
     return func.HttpResponse(json.dumps(results), mimetype="application/json")
 
-# Inside your @app.schedule(...) timer function, after fetching stores:
-for store in stores:
-    store_id = store["id"]  # or store.get("store_id")
-    frame_path = Path(f"/tmp/camera_{store_id}.jpg")
-    try:
-        # Replace this placeholder with your real OpenAI / Vision classification call
-        crowd_level = "average"
-        crowd_percent = map_crowd_to_percent(crowd_level)
-        # Build payload with crowd_percent and upsert into Cosmos DB
-    finally:
-        cleanup_temp_image(frame_path)
+@app.schedule(schedule="0 0 * * * *", arg_name="myTimer", run_on_startup=False, use_monitor=False)
+def crowd_detection_timer(myTimer: func.TimerRequest) -> None:
+    if myTimer.past_due:
+        logging.info("The timer is past due!")
+
+    stores = []  # Replace with your store list or Cosmos DB query
+    for store in stores:
+        store_id = store["id"]  # or store.get("store_id")
+        frame_path = Path(f"/tmp/camera_{store_id}.jpg")
+        try:
+            # 1. Download camera snapshot to frame_path and run crowd classification
+            crowd_level = "average"  # Replace with your OpenAI / Vision classification result
+            crowd_percent = map_crowd_to_percent(crowd_level)
+            # 2. Build payload with crowd_percent and upsert into Cosmos DB
+        finally:
+            cleanup_temp_image(frame_path)

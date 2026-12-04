@@ -6,11 +6,11 @@
   },
   "stores": [
     {
-      "id": "target-hyattsville",
-      "name": "Target - Hyattsville",
-      "address": "Prince George's Plaza, Hyattsville, MD",
-      "lat": 38.9657,
-      "lng": -76.9558,
+      "id": "queens-chapel",
+      "name": "Queens Chapel Town Center",
+      "address": "2906-3118 Hamilton St, Hyattsville, MD 20782",
+      "lat": 38.955,
+      "lng": -76.958,
       "maxCapacity": 250,
       "deals": [
         "20% off toys"
@@ -24,77 +24,23 @@
         "sat": "8:00-23:00",
         "sun": "9:00-21:00"
       },
-      "photoUrl": "stores/target-hyattsville.jpg",
+      "photoUrl": "stores/queens-chapel.jpg",
       "latest": {
         "level": "small",
         "capacityPct": 20,
         "status": "ok",
-        "updatedAt": "2026-11-12T22:00:00.000Z"
+        "updatedAt": "2026-12-04T01:00:00.000Z"
       }
     },
     {
-      "id": "walmart-beltsville",
-      "name": "Walmart - Beltsville",
-      "address": "Beltsville, MD",
-      "lat": 39.0348,
-      "lng": -76.9075,
-      "maxCapacity": 400,
-      "deals": [
-        "Black Friday electronics doorbusters"
-      ],
-      "hours": {
-        "mon": "8:00-22:00",
-        "tue": "8:00-22:00",
-        "wed": "8:00-22:00",
-        "thu": "8:00-22:00",
-        "fri": "8:00-23:00",
-        "sat": "8:00-23:00",
-        "sun": "9:00-21:00"
-      },
-      "photoUrl": "stores/walmart-beltsville.jpg",
-      "latest": {
-        "level": "small",
-        "capacityPct": 20,
-        "status": "ok",
-        "updatedAt": "2026-11-12T22:00:00.000Z"
-      }
-    },
-    {
-      "id": "bestbuy-silver-spring",
-      "name": "Best Buy - Silver Spring",
-      "address": "Silver Spring, MD",
-      "lat": 38.9907,
-      "lng": -77.0261,
-      "maxCapacity": 180,
-      "deals": [
-        "Up to $200 off TVs"
-      ],
-      "hours": {
-        "mon": "8:00-22:00",
-        "tue": "8:00-22:00",
-        "wed": "8:00-22:00",
-        "thu": "8:00-22:00",
-        "fri": "8:00-23:00",
-        "sat": "8:00-23:00",
-        "sun": "9:00-21:00"
-      },
-      "photoUrl": "stores/bestbuy-silver-spring.jpg",
-      "latest": {
-        "level": "small",
-        "capacityPct": 20,
-        "status": "ok",
-        "updatedAt": "2026-11-12T22:00:00.000Z"
-      }
-    },
-    {
-      "id": "macys-wheaton",
-      "name": "Macy's - Wheaton",
-      "address": "Westfield Wheaton, Wheaton, MD",
-      "lat": 39.0376,
-      "lng": -77.0561,
+      "id": "ritchie-station",
+      "name": "Ritchie Station Marketplace",
+      "address": "1610-1859 Ritchie Station Ct, Capitol Heights, MD 20747",
+      "lat": 38.877,
+      "lng": -76.849,
       "maxCapacity": 300,
       "deals": [
-        "Extra 25% off clearance"
+        "Buy one, get one 50% off apparel"
       ],
       "hours": {
         "mon": "8:00-22:00",
@@ -105,22 +51,24 @@
         "sat": "8:00-23:00",
         "sun": "9:00-21:00"
       },
-      "photoUrl": "stores/macys-wheaton.jpg",
+      "photoUrl": "stores/ritchie-station.jpg",
       "latest": {
-        "level": "small",
-        "capacityPct": 20,
+        "level": "medium",
+        "capacityPct": 50,
         "status": "ok",
-        "updatedAt": "2026-11-12T22:00:00.000Z"
+        "updatedAt": "2026-12-04T01:00:00.000Z"
       }
     },
     {
-      "id": "costco-white-oak",
-      "name": "Costco - White Oak",
-      "address": "White Oak, MD",
-      "lat": 39.0357,
-      "lng": -76.9933,
-      "maxCapacity": 500,
-      "deals": [],
+      "id": "national-harbor",
+      "name": "National Harbor Waterfront District",
+      "address": "Waterfront St, Oxon Hill, MD 20745",
+      "lat": 38.785,
+      "lng": -77.016,
+      "maxCapacity": 400,
+      "deals": [
+        "Free gift wrapping on holiday orders"
+      ],
       "hours": {
         "mon": "8:00-22:00",
         "tue": "8:00-22:00",
@@ -130,855 +78,591 @@
         "sat": "8:00-23:00",
         "sun": "9:00-21:00"
       },
-      "photoUrl": "stores/costco-white-oak.jpg",
+      "photoUrl": "stores/national-harbor.jpg",
       "latest": {
-        "level": null,
-        "capacityPct": null,
-        "status": "unavailable",
-        "updatedAt": null
+        "level": "large",
+        "capacityPct": 85,
+        "status": "ok",
+        "updatedAt": "2026-12-04T01:00:00.000Z"
       }
     }
   ],
   "readings": [
     {
-      "id": "target-hyattsville-1794438000000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796263200000",
+      "storeId": "queens-chapel",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-11T23:00:00.000Z"
+      "timestamp": "2026-12-03T02:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794441600000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796266800000",
+      "storeId": "queens-chapel",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T00:00:00.000Z"
+      "timestamp": "2026-12-03T03:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794445200000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796270400000",
+      "storeId": "queens-chapel",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T01:00:00.000Z"
+      "timestamp": "2026-12-03T04:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794448800000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796274000000",
+      "storeId": "queens-chapel",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T02:00:00.000Z"
+      "timestamp": "2026-12-03T05:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794452400000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796277600000",
+      "storeId": "queens-chapel",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T03:00:00.000Z"
+      "timestamp": "2026-12-03T06:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794456000000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796281200000",
+      "storeId": "queens-chapel",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T04:00:00.000Z"
+      "timestamp": "2026-12-03T07:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794459600000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796284800000",
+      "storeId": "queens-chapel",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T05:00:00.000Z"
+      "timestamp": "2026-12-03T08:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794463200000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796288400000",
+      "storeId": "queens-chapel",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T06:00:00.000Z"
+      "timestamp": "2026-12-03T09:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794466800000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796292000000",
+      "storeId": "queens-chapel",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T07:00:00.000Z"
+      "timestamp": "2026-12-03T10:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794470400000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796295600000",
+      "storeId": "queens-chapel",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T11:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "queens-chapel-1796299200000",
+      "storeId": "queens-chapel",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T12:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "queens-chapel-1796302800000",
+      "storeId": "queens-chapel",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T13:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "queens-chapel-1796306400000",
+      "storeId": "queens-chapel",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T14:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "queens-chapel-1796310000000",
+      "storeId": "queens-chapel",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T15:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "queens-chapel-1796313600000",
+      "storeId": "queens-chapel",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T08:00:00.000Z"
+      "timestamp": "2026-12-03T16:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794474000000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796317200000",
+      "storeId": "queens-chapel",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T09:00:00.000Z"
+      "timestamp": "2026-12-03T17:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794477600000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796320800000",
+      "storeId": "queens-chapel",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T10:00:00.000Z"
+      "timestamp": "2026-12-03T18:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794481200000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796324400000",
+      "storeId": "queens-chapel",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T11:00:00.000Z"
+      "timestamp": "2026-12-03T19:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794484800000",
-      "storeId": "target-hyattsville",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T12:00:00.000Z"
-    },
-    {
-      "id": "target-hyattsville-1794488400000",
-      "storeId": "target-hyattsville",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T13:00:00.000Z"
-    },
-    {
-      "id": "target-hyattsville-1794492000000",
-      "storeId": "target-hyattsville",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T14:00:00.000Z"
-    },
-    {
-      "id": "target-hyattsville-1794495600000",
-      "storeId": "target-hyattsville",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T15:00:00.000Z"
-    },
-    {
-      "id": "target-hyattsville-1794499200000",
-      "storeId": "target-hyattsville",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T16:00:00.000Z"
-    },
-    {
-      "id": "target-hyattsville-1794502800000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796328000000",
+      "storeId": "queens-chapel",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T17:00:00.000Z"
+      "timestamp": "2026-12-03T20:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794506400000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796331600000",
+      "storeId": "queens-chapel",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T18:00:00.000Z"
+      "timestamp": "2026-12-03T21:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794510000000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796335200000",
+      "storeId": "queens-chapel",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T19:00:00.000Z"
+      "timestamp": "2026-12-03T22:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794513600000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796338800000",
+      "storeId": "queens-chapel",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T20:00:00.000Z"
+      "timestamp": "2026-12-03T23:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794517200000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796342400000",
+      "storeId": "queens-chapel",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T21:00:00.000Z"
+      "timestamp": "2026-12-04T00:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "target-hyattsville-1794520800000",
-      "storeId": "target-hyattsville",
+      "id": "queens-chapel-1796346000000",
+      "storeId": "queens-chapel",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T22:00:00.000Z"
+      "timestamp": "2026-12-04T01:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794438000000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796263200000",
+      "storeId": "ritchie-station",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-11T23:00:00.000Z"
+      "timestamp": "2026-12-03T02:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794441600000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796266800000",
+      "storeId": "ritchie-station",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T00:00:00.000Z"
+      "timestamp": "2026-12-03T03:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794445200000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796270400000",
+      "storeId": "ritchie-station",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T01:00:00.000Z"
+      "timestamp": "2026-12-03T04:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794448800000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796274000000",
+      "storeId": "ritchie-station",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T02:00:00.000Z"
+      "timestamp": "2026-12-03T05:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794452400000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796277600000",
+      "storeId": "ritchie-station",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T03:00:00.000Z"
+      "timestamp": "2026-12-03T06:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794456000000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796281200000",
+      "storeId": "ritchie-station",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T04:00:00.000Z"
+      "timestamp": "2026-12-03T07:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794459600000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796284800000",
+      "storeId": "ritchie-station",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T05:00:00.000Z"
+      "timestamp": "2026-12-03T08:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794463200000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796288400000",
+      "storeId": "ritchie-station",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T06:00:00.000Z"
+      "timestamp": "2026-12-03T09:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794466800000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796292000000",
+      "storeId": "ritchie-station",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T07:00:00.000Z"
+      "timestamp": "2026-12-03T10:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794470400000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796295600000",
+      "storeId": "ritchie-station",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T08:00:00.000Z"
+      "timestamp": "2026-12-03T11:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794474000000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796299200000",
+      "storeId": "ritchie-station",
       "level": "small",
       "capacityPct": 20,
-      "timestamp": "2026-11-12T09:00:00.000Z"
+      "timestamp": "2026-12-03T12:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794477600000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796302800000",
+      "storeId": "ritchie-station",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T13:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "ritchie-station-1796306400000",
+      "storeId": "ritchie-station",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T10:00:00.000Z"
+      "timestamp": "2026-12-03T14:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794481200000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796310000000",
+      "storeId": "ritchie-station",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T11:00:00.000Z"
+      "timestamp": "2026-12-03T15:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794484800000",
-      "storeId": "walmart-beltsville",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T12:00:00.000Z"
-    },
-    {
-      "id": "walmart-beltsville-1794488400000",
-      "storeId": "walmart-beltsville",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T13:00:00.000Z"
-    },
-    {
-      "id": "walmart-beltsville-1794492000000",
-      "storeId": "walmart-beltsville",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T14:00:00.000Z"
-    },
-    {
-      "id": "walmart-beltsville-1794495600000",
-      "storeId": "walmart-beltsville",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T15:00:00.000Z"
-    },
-    {
-      "id": "walmart-beltsville-1794499200000",
-      "storeId": "walmart-beltsville",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T16:00:00.000Z"
-    },
-    {
-      "id": "walmart-beltsville-1794502800000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796313600000",
+      "storeId": "ritchie-station",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T17:00:00.000Z"
+      "timestamp": "2026-12-03T16:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794506400000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796317200000",
+      "storeId": "ritchie-station",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T18:00:00.000Z"
+      "timestamp": "2026-12-03T17:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794510000000",
-      "storeId": "walmart-beltsville",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T19:00:00.000Z"
+      "id": "ritchie-station-1796320800000",
+      "storeId": "ritchie-station",
+      "level": "large",
+      "capacityPct": 85,
+      "timestamp": "2026-12-03T18:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794513600000",
-      "storeId": "walmart-beltsville",
+      "id": "ritchie-station-1796324400000",
+      "storeId": "ritchie-station",
+      "level": "large",
+      "capacityPct": 85,
+      "timestamp": "2026-12-03T19:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "ritchie-station-1796328000000",
+      "storeId": "ritchie-station",
+      "level": "large",
+      "capacityPct": 85,
+      "timestamp": "2026-12-03T20:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "ritchie-station-1796331600000",
+      "storeId": "ritchie-station",
+      "level": "large",
+      "capacityPct": 85,
+      "timestamp": "2026-12-03T21:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "ritchie-station-1796335200000",
+      "storeId": "ritchie-station",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T20:00:00.000Z"
+      "timestamp": "2026-12-03T22:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "walmart-beltsville-1794517200000",
-      "storeId": "walmart-beltsville",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T21:00:00.000Z"
-    },
-    {
-      "id": "walmart-beltsville-1794520800000",
-      "storeId": "walmart-beltsville",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T22:00:00.000Z"
-    },
-    {
-      "id": "bestbuy-silver-spring-1794438000000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-11T23:00:00.000Z"
-    },
-    {
-      "id": "bestbuy-silver-spring-1794441600000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T00:00:00.000Z"
-    },
-    {
-      "id": "bestbuy-silver-spring-1794445200000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T01:00:00.000Z"
-    },
-    {
-      "id": "bestbuy-silver-spring-1794448800000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T02:00:00.000Z"
-    },
-    {
-      "id": "bestbuy-silver-spring-1794452400000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T03:00:00.000Z"
-    },
-    {
-      "id": "bestbuy-silver-spring-1794456000000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T04:00:00.000Z"
-    },
-    {
-      "id": "bestbuy-silver-spring-1794459600000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T05:00:00.000Z"
-    },
-    {
-      "id": "bestbuy-silver-spring-1794463200000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T06:00:00.000Z"
-    },
-    {
-      "id": "bestbuy-silver-spring-1794466800000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T07:00:00.000Z"
-    },
-    {
-      "id": "bestbuy-silver-spring-1794470400000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T08:00:00.000Z"
-    },
-    {
-      "id": "bestbuy-silver-spring-1794474000000",
-      "storeId": "bestbuy-silver-spring",
+      "id": "ritchie-station-1796338800000",
+      "storeId": "ritchie-station",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T09:00:00.000Z"
+      "timestamp": "2026-12-03T23:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794477600000",
-      "storeId": "bestbuy-silver-spring",
+      "id": "ritchie-station-1796342400000",
+      "storeId": "ritchie-station",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T10:00:00.000Z"
+      "timestamp": "2026-12-04T00:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794481200000",
-      "storeId": "bestbuy-silver-spring",
+      "id": "ritchie-station-1796346000000",
+      "storeId": "ritchie-station",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T11:00:00.000Z"
+      "timestamp": "2026-12-04T01:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794484800000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T12:00:00.000Z"
+      "id": "national-harbor-1796263200000",
+      "storeId": "national-harbor",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T02:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794488400000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T13:00:00.000Z"
+      "id": "national-harbor-1796266800000",
+      "storeId": "national-harbor",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T03:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794492000000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T14:00:00.000Z"
+      "id": "national-harbor-1796270400000",
+      "storeId": "national-harbor",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T04:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794495600000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T15:00:00.000Z"
+      "id": "national-harbor-1796274000000",
+      "storeId": "national-harbor",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T05:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794499200000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T16:00:00.000Z"
+      "id": "national-harbor-1796277600000",
+      "storeId": "national-harbor",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T06:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794502800000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T17:00:00.000Z"
+      "id": "national-harbor-1796281200000",
+      "storeId": "national-harbor",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T07:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794506400000",
-      "storeId": "bestbuy-silver-spring",
+      "id": "national-harbor-1796284800000",
+      "storeId": "national-harbor",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T08:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "national-harbor-1796288400000",
+      "storeId": "national-harbor",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T09:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "national-harbor-1796292000000",
+      "storeId": "national-harbor",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T10:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "national-harbor-1796295600000",
+      "storeId": "national-harbor",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T11:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "national-harbor-1796299200000",
+      "storeId": "national-harbor",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T12:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "national-harbor-1796302800000",
+      "storeId": "national-harbor",
+      "level": "small",
+      "capacityPct": 20,
+      "timestamp": "2026-12-03T13:00:00.000Z",
+      "source": "seed"
+    },
+    {
+      "id": "national-harbor-1796306400000",
+      "storeId": "national-harbor",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T18:00:00.000Z"
+      "timestamp": "2026-12-03T14:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794510000000",
-      "storeId": "bestbuy-silver-spring",
+      "id": "national-harbor-1796310000000",
+      "storeId": "national-harbor",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T19:00:00.000Z"
+      "timestamp": "2026-12-03T15:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794513600000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T20:00:00.000Z"
+      "id": "national-harbor-1796313600000",
+      "storeId": "national-harbor",
+      "level": "large",
+      "capacityPct": 85,
+      "timestamp": "2026-12-03T16:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794517200000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T21:00:00.000Z"
+      "id": "national-harbor-1796317200000",
+      "storeId": "national-harbor",
+      "level": "large",
+      "capacityPct": 85,
+      "timestamp": "2026-12-03T17:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "bestbuy-silver-spring-1794520800000",
-      "storeId": "bestbuy-silver-spring",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T22:00:00.000Z"
+      "id": "national-harbor-1796320800000",
+      "storeId": "national-harbor",
+      "level": "large",
+      "capacityPct": 85,
+      "timestamp": "2026-12-03T18:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "macys-wheaton-1794438000000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-11T23:00:00.000Z"
+      "id": "national-harbor-1796324400000",
+      "storeId": "national-harbor",
+      "level": "large",
+      "capacityPct": 85,
+      "timestamp": "2026-12-03T19:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "macys-wheaton-1794441600000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T00:00:00.000Z"
+      "id": "national-harbor-1796328000000",
+      "storeId": "national-harbor",
+      "level": "large",
+      "capacityPct": 85,
+      "timestamp": "2026-12-03T20:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "macys-wheaton-1794445200000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T01:00:00.000Z"
+      "id": "national-harbor-1796331600000",
+      "storeId": "national-harbor",
+      "level": "large",
+      "capacityPct": 85,
+      "timestamp": "2026-12-03T21:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "macys-wheaton-1794448800000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T02:00:00.000Z"
+      "id": "national-harbor-1796335200000",
+      "storeId": "national-harbor",
+      "level": "large",
+      "capacityPct": 85,
+      "timestamp": "2026-12-03T22:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "macys-wheaton-1794452400000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T03:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794456000000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T04:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794459600000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T05:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794463200000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T06:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794466800000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T07:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794470400000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T08:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794474000000",
-      "storeId": "macys-wheaton",
+      "id": "national-harbor-1796338800000",
+      "storeId": "national-harbor",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T09:00:00.000Z"
+      "timestamp": "2026-12-03T23:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "macys-wheaton-1794477600000",
-      "storeId": "macys-wheaton",
+      "id": "national-harbor-1796342400000",
+      "storeId": "national-harbor",
       "level": "medium",
       "capacityPct": 50,
-      "timestamp": "2026-11-12T10:00:00.000Z"
+      "timestamp": "2026-12-04T00:00:00.000Z",
+      "source": "seed"
     },
     {
-      "id": "macys-wheaton-1794481200000",
-      "storeId": "macys-wheaton",
-      "level": "medium",
-      "capacityPct": 50,
-      "timestamp": "2026-11-12T11:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794484800000",
-      "storeId": "macys-wheaton",
+      "id": "national-harbor-1796346000000",
+      "storeId": "national-harbor",
       "level": "large",
       "capacityPct": 85,
-      "timestamp": "2026-11-12T12:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794488400000",
-      "storeId": "macys-wheaton",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T13:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794492000000",
-      "storeId": "macys-wheaton",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T14:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794495600000",
-      "storeId": "macys-wheaton",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T15:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794499200000",
-      "storeId": "macys-wheaton",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T16:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794502800000",
-      "storeId": "macys-wheaton",
-      "level": "medium",
-      "capacityPct": 50,
-      "timestamp": "2026-11-12T17:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794506400000",
-      "storeId": "macys-wheaton",
-      "level": "medium",
-      "capacityPct": 50,
-      "timestamp": "2026-11-12T18:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794510000000",
-      "storeId": "macys-wheaton",
-      "level": "medium",
-      "capacityPct": 50,
-      "timestamp": "2026-11-12T19:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794513600000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T20:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794517200000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T21:00:00.000Z"
-    },
-    {
-      "id": "macys-wheaton-1794520800000",
-      "storeId": "macys-wheaton",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T22:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794438000000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-11T23:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794441600000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T00:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794445200000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T01:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794448800000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T02:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794452400000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T03:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794456000000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T04:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794459600000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T05:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794463200000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T06:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794466800000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T07:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794470400000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T08:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794474000000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T09:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794477600000",
-      "storeId": "costco-white-oak",
-      "level": "medium",
-      "capacityPct": 50,
-      "timestamp": "2026-11-12T10:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794481200000",
-      "storeId": "costco-white-oak",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T11:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794484800000",
-      "storeId": "costco-white-oak",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T12:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794488400000",
-      "storeId": "costco-white-oak",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T13:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794492000000",
-      "storeId": "costco-white-oak",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T14:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794495600000",
-      "storeId": "costco-white-oak",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T15:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794499200000",
-      "storeId": "costco-white-oak",
-      "level": "large",
-      "capacityPct": 85,
-      "timestamp": "2026-11-12T16:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794502800000",
-      "storeId": "costco-white-oak",
-      "level": "medium",
-      "capacityPct": 50,
-      "timestamp": "2026-11-12T17:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794506400000",
-      "storeId": "costco-white-oak",
-      "level": "medium",
-      "capacityPct": 50,
-      "timestamp": "2026-11-12T18:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794510000000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T19:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794513600000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T20:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794517200000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T21:00:00.000Z"
-    },
-    {
-      "id": "costco-white-oak-1794520800000",
-      "storeId": "costco-white-oak",
-      "level": "small",
-      "capacityPct": 20,
-      "timestamp": "2026-11-12T22:00:00.000Z"
+      "timestamp": "2026-12-04T01:00:00.000Z",
+      "source": "seed"
     }
   ]
 }

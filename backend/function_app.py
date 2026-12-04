@@ -31,6 +31,7 @@ from pathlib import Path
 
 import azure.functions as func
 from best_time import bp as best_time_bp  # Ramya/Daanial: best-time endpoint
+from pipeline_helpers import cleanup_temp_image, map_crowd_to_percent  # Ramya: AI pipeline
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
 app.register_functions(best_time_bp)
@@ -183,3 +184,22 @@ def get_history(req: func.HttpRequest) -> func.HttpResponse:
         logging.exception("Failed to load history for %s", store_id)
         return error(500, "History unavailable")
     return ok(readings)
+
+
+# ---------- AI pipeline timer (Ramya) ----------
+@app.schedule(schedule="0 0 * * * *", arg_name="myTimer", run_on_startup=False, use_monitor=False)
+def crowd_detection_timer(myTimer: func.TimerRequest) -> None:
+    if myTimer.past_due:
+        logging.info("The timer is past due!")
+
+    stores = []  # TODO: replace with load_stores() once the pipeline is ready
+    for store in stores:
+        store_id = store["id"]
+        frame_path = Path(f"/tmp/camera_{store_id}.jpg")
+        try:
+            # 1. Download camera snapshot to frame_path and run crowd classification
+            crowd_level = "average"  # TODO: replace with OpenAI / Vision classification result
+            crowd_percent = map_crowd_to_percent(crowd_level)
+            # 2. Build payload with crowd_percent and upsert into Cosmos DB
+        finally:
+            cleanup_temp_image(frame_path)

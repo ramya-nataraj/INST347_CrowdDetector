@@ -1,7 +1,7 @@
 // Frontend data layer. Put in your project next to index.js.
 // Flip USE_MOCK to false once Anika's API is live and set API_BASE to the Function App URL.
-const USE_MOCK = true;
-const API_BASE = "https://YOUR-FUNCTION-APP.azurewebsites.net/api";
+const USE_MOCK = false;
+const API_BASE = "https://funcapp-crowddetector-gxcgctafc4fkbzeq.mexicocentral-01.azurewebsites.net/api";
 
 let mockCache = null;
 async function loadMock() {

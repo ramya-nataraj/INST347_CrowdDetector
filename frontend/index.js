@@ -1,5 +1,5 @@
 // CrowdTrack front end: hash-routed pages (#/, #/stores, #/store/ID, #/saved, #/compare, #/about) + Popout Modal.
-const API_BASE = "/api";
+const API_BASE = "https://funcapp-crowddetector-gxcgctafc4fkbzeq.mexicocentral-01.azurewebsites.net/api";
 const USE_SAMPLE_ON_FAILURE = true;
 const REFRESH_MS = 5 * 60 * 1000;
 

@@ -309,10 +309,16 @@ async function loadData(forceToast = false) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const rawStores = Array.isArray(data) ? data : (data.stores || []);
-    stores = rawStores.map(s => ({
-      ...s,
-      image: s.image || s.photoUrl || STORE_IMAGES[s.id] || ""
-    }));
+   stores = rawStores.map(s => {
+  let img = STORE_IMAGES[s.id] || s.image || s.photoUrl || "";
+    if (img && !/^https?:\/\//i.test(img)) {
+      img = img.replace(/^\/+/, "");
+    if (!img.startsWith("images/")) {
+      img = `images/${img}`;
+    }
+    }
+    return { ...s, image: img };
+    });
     usingSample = false;
 
     await Promise.all(stores.map(async s => {

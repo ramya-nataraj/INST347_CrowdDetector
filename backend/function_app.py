@@ -1,5 +1,5 @@
 """
-Crowd Detector API
+Crowd Detector API - updated
 
 Endpoints (all return JSON in the same shape as data/mock-data.json, so the
 frontend's data.js works unchanged once USE_MOCK is set to false):

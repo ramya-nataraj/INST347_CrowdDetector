@@ -17,3 +17,21 @@ Cloud Components:
 - Database: Azure CosmosDB
 - LLMs: Azure Vision
 
+## Capacity mapping (crowd level → %)
+
+Each camera image is sent to the Azure OpenAI vision model (gpt-5.6-luna), which returns:
+- `capacityPct` (0–100): how full the visible road/parking area looks
+- `level`: small / medium / large
+
+Levels are defined by capacity %:
+| Level  | Capacity % |
+|--------|------------|
+| small  | under 40%  |
+| medium | 40% – 74%  |
+| large  | 75% or more |
+
+If the model returns a level but no %, we use a default: small = 20%, medium = 50%, large = 85%
+(the same values as `data/mock-data.json` → `levelToPct`).
+"average" from the model is treated as "medium" to match the website.
+
+Code: `backend/crowd/prompt.py` (rules given to the model) and `backend/crowd/classifier.py` (`LEVEL_TO_PCT`, validation).

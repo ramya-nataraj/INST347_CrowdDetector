@@ -610,7 +610,7 @@ function viewHome() {
           <ul class="privacy-list">
             <li>Classifies activity into Low, Moderate, or High tiers.</li>
             <li>No facial recognition or indoor head counts.</li>
-            <li>Snapshots are stored privately and shown only as the latest view.</li>
+            <li>Only the latest snapshot per location is kept; older frames are deleted automatically.</li>
           </ul>
           <a class="link" href="#/about">Read full methodology &amp; privacy →</a>
         </section>
@@ -802,7 +802,7 @@ function viewAbout() {
     <div class="steps">
       <div class="step glass"><div class="num">1</div><h3>Public Camera Snapshots</h3><p class="small">Periodic snapshots are fetched from public traffic and exterior parking-lot feeds.</p></div>
       <div class="step glass"><div class="num">2</div><h3>AI Classification</h3><p class="small">Our Azure pipeline classifies outdoor vehicle and pedestrian density into three clear tiers.</p></div>
-      <div class="step glass"><div class="num">3</div><h3>Private Storage</h3><p class="small">Camera frames are saved privately in Azure Blob Storage and shared through short-lived links.</p></div>
+      <div class="step glass"><div class="num">3</div><h3>Private Storage</h3><p class="small">Only the newest frame per location is kept in private Azure Blob Storage; older frames are deleted automatically.</p></div>
       <div class="step glass"><div class="num">4</div><h3>Plan Your Trip</h3><p class="small">Compare locations and pick quieter shopping windows before driving out.</p></div>
     </div>
     <section class="panel glass">
@@ -856,3 +856,23 @@ window.addEventListener("hashchange", () => render(true));
 
 loadData();
 setInterval(() => loadData(false), REFRESH_MS);
+
+// ---------- Signed-in user (Azure App Service Authentication + Google) ----------
+async function loadUser() {
+  try {
+    const r = await fetch("/.auth/me");
+    if (!r.ok) return;
+    const data = await r.json();
+    const p = Array.isArray(data) ? data[0] : null;
+    if (!p) return;
+    const claims = p.user_claims || [];
+    const pick = (...types) => (claims.find(c => types.includes(c.typ)) || {}).val;
+    const name =
+      pick("name", "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name") ||
+      pick("email", "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress") ||
+      p.user_id;
+    $("user").innerHTML = `Signed in as <strong>${esc(name)}</strong><br>
+      <a class="link" href="/.auth/logout?post_logout_redirect_uri=/">Sign out</a>`;
+  } catch (_) {}
+}
+loadUser();

@@ -814,12 +814,41 @@ function viewAbout() {
   `;
 }
 
+// ---------- Auth Gate (Azure App Service Authentication + Google) ----------
+let azureUser = null;
+let authChecked = false;
+
+function updateUserBadge() {
+  const el = $("user");
+  if (!el) return;
+  if (azureUser) {
+    el.innerHTML = `Signed in as <strong>${esc(azureUser.name)}</strong><br>
+      <a class="link" href="/.auth/logout?post_logout_redirect_uri=/">Sign out</a>`;
+  } else {
+    el.innerHTML = `<a class="link" href="/.auth/login/google?post_login_redirect_uri=/">Sign in</a>`;
+  }
+}
+
+function viewLogin() {
+  return `
+    <section class="panel glass" style="max-width:420px;margin:48px auto;padding:28px;text-align:center">
+      <div class="welcome-badge" style="margin:0 auto 12px">❄ Maryland Shopping Crowd Tracker</div>
+      <h2>Sign In to CrowdTrack</h2>
+      <p class="small" style="margin-top:8px">Sign in with your Google account to view live parking-lot crowd levels and save favorite locations.</p>
+      <div style="margin-top:20px">
+        <a class="btn pri" style="width:100%;justify-content:center" href="/.auth/login/google?post_login_redirect_uri=/">Continue with Google</a>
+      </div>
+    </section>
+  `;
+}
+
 // ---------- Router ----------
 function render(force = false) {
-  if (!loaded) return;
+  if (!loaded || !authChecked) return;
   const hash = location.hash.replace(/^#\/?/, "");
   const [route, param] = hash.split("/");
-  const key = `${route}/${param || ""}/${homeTab}/${filter}/${sort}/${query}/${saved.size}/${alerts.size}`;
+  const userKey = azureUser?.name || "anon";
+  const key = `${userKey}/${route}/${param || ""}/${homeTab}/${filter}/${sort}/${query}/${saved.size}/${alerts.size}`;
   if (!force && key === lastKey) return;
   lastKey = key;
 
@@ -830,6 +859,13 @@ function render(force = false) {
   clearMaps();
   const page = $("page");
   page.classList.remove("in");
+
+  if (!azureUser || route === "login") {
+    page.innerHTML = viewLogin();
+    void page.offsetWidth;
+    page.classList.add("in");
+    return;
+  }
 
   if (route === "stores") page.innerHTML = viewStores();
   else if (route === "saved") page.innerHTML = viewSaved();
@@ -854,25 +890,28 @@ $("q").addEventListener("input", e => { query = e.target.value; render(true); })
 $("refresh").addEventListener("click", () => loadData(true));
 window.addEventListener("hashchange", () => render(true));
 
-loadData();
-setInterval(() => loadData(false), REFRESH_MS);
-
-// ---------- Signed-in user (Azure App Service Authentication + Google) ----------
 async function loadUser() {
   try {
     const r = await fetch("/.auth/me");
-    if (!r.ok) return;
-    const data = await r.json();
-    const p = Array.isArray(data) ? data[0] : null;
-    if (!p) return;
-    const claims = p.user_claims || [];
-    const pick = (...types) => (claims.find(c => types.includes(c.typ)) || {}).val;
-    const name =
-      pick("name", "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name") ||
-      pick("email", "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress") ||
-      p.user_id;
-    $("user").innerHTML = `Signed in as <strong>${esc(name)}</strong><br>
-      <a class="link" href="/.auth/logout?post_logout_redirect_uri=/">Sign out</a>`;
+    if (r.ok) {
+      const data = await r.json();
+      const p = Array.isArray(data) ? data[0] : null;
+      if (p) {
+        const claims = p.user_claims || [];
+        const pick = (...types) => (claims.find(c => types.includes(c.typ)) || {}).val;
+        const name =
+          pick("name", "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name") ||
+          pick("email", "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress") ||
+          p.user_id;
+        azureUser = { name };
+      }
+    }
   } catch (_) {}
+  authChecked = true;
+  updateUserBadge();
+  render(true);
 }
+
 loadUser();
+loadData();
+setInterval(() => loadData(false), REFRESH_MS);

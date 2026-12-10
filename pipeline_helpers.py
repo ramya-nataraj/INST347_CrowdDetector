@@ -10,6 +10,9 @@ def map_crowd_to_percent(crowd_signal: Any) -> int:
     into an estimated capacity percentage (0-100).
     Adjust thresholds to match the capacity rules you share with your team.
     """
+    if isinstance(crowd_signal, bool):
+        raise TypeError("Unsupported crowd signal type: bool")
+
     # Handle text labels returned by the classifier (supporting 'average' and 'medium' as aliases)
     if isinstance(crowd_signal, str):
         normalized = crowd_signal.strip().lower()
@@ -43,18 +46,16 @@ def cleanup_temp_image(file_path: str | os.PathLike) -> bool:
     target = Path(file_path)
 
     try:
-        # Remove the file if it currently exists
-        if target.exists():
+        if target.is_symlink() or target.exists():
             target.unlink()
 
-        # Verify no leftover file remains at the target path
-        if target.exists():
-            logging.warning(f"Temp file still exists after unlink attempt: {target}")
+        if target.is_symlink() or target.exists():
+            logging.warning("Temp file still exists after unlink attempt: %s", target)
             return False
 
-        logging.info(f"Verified temp image removed: {target}")
+        logging.info("Verified temp image removed: %s", target)
         return True
 
     except OSError as exc:
-        logging.error(f"Failed to delete temp image '{target}': {exc}")
+        logging.error("Failed to delete temp image '%s': %s", target, exc)
         return False

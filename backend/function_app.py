@@ -32,6 +32,10 @@ from pathlib import Path
 import azure.functions as func
 from best_time import bp as best_time_bp  # Ramya/Daanial: best-time endpoint
 from pipeline_helpers import cleanup_temp_image, map_crowd_to_percent  # Ramya: AI pipeline
+import base64
+import subprocess
+import urllib.request
+from openai import AzureOpenAI
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
 app.register_functions(best_time_bp)
@@ -188,18 +192,153 @@ def get_history(req: func.HttpRequest) -> func.HttpResponse:
 
 # ---------- AI pipeline timer (Ramya) ----------
 @app.schedule(schedule="0 0 * * * *", arg_name="myTimer", run_on_startup=False, use_monitor=False)
+# ---------- AI pipeline timer (Ramya) ----------
+def _capture_camera_frame(stream_url: str, output_path: Path) -> None:
+    """Save a snapshot from a direct image URL or capture 1 frame via ffmpeg."""
+    clean_url = stream_url.lower().split("?")[0]
+    if clean_url.endswith((".jpg", ".jpeg", ".png", ".webp")):
+        urllib.request.urlretrieve(stream_url, output_path)
+        return
+
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            stream_url,
+            "-vframes",
+            "1",
+            "-q:v",
+            "2",
+            str(output_path),
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        timeout=15,
+        check=True,
+    )
+
+
+def _classify_crowd_image(client: AzureOpenAI, deployment: str, image_path: Path) -> str:
+    """Classify crowd density as 'small', 'average', or 'large' using Azure OpenAI Vision."""
+    encoded_image = base64.b64encode(image_path.read_bytes()).decode("utf-8")
+
+    response = client.chat.completions.create(
+        model=deployment,
+        messages=[
+            {
+                "role": "system",
+                "content": (
+                    "You are a retail crowd analysis assistant. Classify the crowd density "
+                    "in the image strictly as one word: small, average, or large."
+                ),
+            },
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Classify the crowd density in this store frame as small, average, or large.",
+                    },
+                    {
+                        "type": "image_url",
+                        "image_url": {"url": f"data:image/jpeg;base64,{encoded_image}"},
+                    },
+                ],
+            },
+        ],
+        max_tokens=10,
+    )
+
+    label = (response.choices[0].message.content or "").strip().lower().rstrip(".")
+    if label == "medium":
+        return "average"
+    if label in {"small", "average", "large"}:
+        return label
+    raise ValueError(f"Unexpected crowd classification label: '{label}'")
+
+
+@app.schedule(schedule="0 */5 * * * *", arg_name="myTimer", run_on_startup=False, use_monitor=False)
 def crowd_detection_timer(myTimer: func.TimerRequest) -> None:
     if myTimer.past_due:
         logging.info("The timer is past due!")
 
-    stores = []  # TODO: replace with load_stores() once the pipeline is ready
+    conn_str = os.environ.get("COSMOS_CONNECTION_STRING")
+    openai_endpoint = os.environ.get("AZURE_OPENAI_ENDPOINT")
+    openai_key = os.environ.get("AZURE_OPENAI_API_KEY")
+    openai_deployment = os.environ.get("AZURE_OPENAI_DEPLOYMENT", "gpt-4o")
+    openai_api_version = os.environ.get("AZURE_OPENAI_API_VERSION", "2024-10-21")
+
+    if not conn_str:
+        logging.warning("COSMOS_CONNECTION_STRING not set; skipping crowd_detection_timer.")
+        return
+    if not openai_endpoint or not openai_key:
+        logging.error("AZURE_OPENAI_ENDPOINT or AZURE_OPENAI_API_KEY missing; skipping timer.")
+        return
+
+    openai_client = AzureOpenAI(
+        api_key=openai_key,
+        api_version=openai_api_version,
+        azure_endpoint=openai_endpoint,
+    )
+
+    stores_c, readings_c = _cosmos()
+    stores = load_stores()
+
     for store in stores:
-        store_id = store["id"]
+        store_id = store.get("id")
+        camera_url = store.get("streamUrl") or store.get("cameraUrl") or store.get("photoUrl")
+        if not store_id or not camera_url:
+            logging.warning("Skipping store '%s': missing id or camera/stream URL.", store_id)
+            continue
+
         frame_path = Path(f"/tmp/camera_{store_id}.jpg")
         try:
-            # 1. Download camera snapshot to frame_path and run crowd classification
-            crowd_level = "average"  # TODO: replace with OpenAI / Vision classification result
-            crowd_percent = map_crowd_to_percent(crowd_level)
-            # 2. Build payload with crowd_percent and upsert into Cosmos DB
+            _capture_camera_frame(camera_url, frame_path)
+            if not frame_path.exists():
+                raise FileNotFoundError(f"Frame not found at {frame_path}")
+
+            crowd_level = _classify_crowd_image(openai_client, openai_deployment, frame_path)
+            capacity_pct = map_crowd_to_percent(crowd_level)
+
+            now_utc = datetime.now(timezone.utc)
+            now_iso = now_utc.isoformat()
+
+            readings_c.upsert_item(
+                {
+                    "id": f"{store_id}-{now_utc.strftime('%Y%m%dT%H%M%S%fZ')}",
+                    "storeId": store_id,
+                    "level": crowd_level,
+                    "capacityPct": capacity_pct,
+                    "timestamp": now_iso,
+                }
+            )
+
+            store["latest"] = {
+                "level": crowd_level,
+                "capacityPct": capacity_pct,
+                "status": "ok",
+                "updatedAt": now_iso,
+            }
+            stores_c.upsert_item(store)
+
+            logging.info(
+                "Updated store '%s' -> level=%s, capacityPct=%d%%",
+                store_id,
+                crowd_level,
+                capacity_pct,
+            )
+
+        except Exception:
+            logging.exception("Failed crowd detection for store '%s'", store_id)
+            store["latest"] = {
+                **(store.get("latest") or {}),
+                "status": "error",
+                "updatedAt": datetime.now(timezone.utc).isoformat(),
+            }
+            try:
+                stores_c.upsert_item(store)
+            except Exception:
+                logging.exception("Failed updating error status for store '%s'", store_id)
         finally:
             cleanup_temp_image(frame_path)

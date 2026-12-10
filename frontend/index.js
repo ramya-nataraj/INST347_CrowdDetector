@@ -1,6 +1,6 @@
 // CrowdTrack front end: hash-routed pages (#/, #/stores, #/store/ID, #/saved, #/compare, #/about) + Popout Modal.
 const API_BASE = "https://funcapp-crowddetector-gxcgctafc4fkbzeq.mexicocentral-01.azurewebsites.net/api";
-const USE_SAMPLE_ON_FAILURE = true;
+const USE_SAMPLE_ON_FAILURE = false;
 const REFRESH_MS = 5 * 60 * 1000;
 
 const STORE_IMAGES = {
@@ -9,21 +9,23 @@ const STORE_IMAGES = {
   "national-harbor": "images/national-harbor.jpg"
 };
 
-const LABEL = { small: "Low", medium: "Moderate", large: "High", none: "Unknown" };
+const LABEL = { small: "Low", medium: "Moderate", average: "Moderate", large: "High", none: "Unknown" };
 const LEVEL_DESC = {
   small: "Low crowd · Easy parking & short lines",
   medium: "Moderate crowd · Steady shopping traffic",
+  average: "Moderate crowd · Steady shopping traffic",
   large: "High crowd · Expect busy parking lots",
   none: "Awaiting camera snapshot"
 };
 const ADVICE = {
   small: "Great time to visit! Parking lots are open and checkout lines are moving smoothly.",
   medium: "Moderate activity right now. Allow a few extra minutes for parking near main entrances.",
+  average: "Moderate activity right now. Allow a few extra minutes for parking near main entrances.",
   large: "Peak crowd levels detected. Visiting between 8 AM – 10 AM or checking a quieter location is recommended.",
   none: "Recent camera telemetry is temporarily unavailable for this location."
 };
-const SCORE = { small: 1, medium: 2, large: 3, none: 4 };
-const BAR_HEIGHT = { small: 28, medium: 62, large: 94, none: 10 };
+const SCORE = { small: 1, medium: 2, average: 2, large: 3, none: 4 };
+const BAR_HEIGHT = { small: 28, medium: 62, average: 62, large: 94, none: 10 };
 
 const DAYS = [["mon", "Monday"], ["tue", "Tuesday"], ["wed", "Wednesday"], ["thu", "Thursday"], ["fri", "Friday"], ["sat", "Saturday"], ["sun", "Sunday"]];
 const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
@@ -137,7 +139,13 @@ const clock = d => new Date(d).toLocaleTimeString([], { hour: "numeric", minute:
 const hourLabel = h => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`;
 const initials = n => n.split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const byTime = (a, b) => new Date(a.timestamp || a.updatedAt) - new Date(b.timestamp || b.updatedAt);
-const getLevel = s => (LABEL[(s?.latest?.level || "none").toLowerCase()] ? s.latest.level.toLowerCase() : "none");
+const normLevel = raw => {
+  const v = String(raw || "none").toLowerCase();
+  if (v === "average") return "medium";
+  return LABEL[v] ? v : "none";
+};
+const getLevel = s => normLevel(s?.latest?.level);
+
 
 const cityState = address => {
   const parts = String(address || "").split(",").map(s => s.trim());
@@ -262,7 +270,7 @@ function openStoreModal(id) {
           </div>
           <div class="chart">
             ${series.map(pt => {
-              const pLv = LABEL[pt.level] ? pt.level : "none";
+              const pLv = normLevel(pt.level);
               const hr = hourLabel(new Date(pt.timestamp).getHours());
               return `<div class="b lv-${pLv}" style="height:${BAR_HEIGHT[pLv]}%" title="${hr}: ${LABEL[pLv]}"></div>`;
             }).join("")}
@@ -303,7 +311,7 @@ async function loadData(forceToast = false) {
     const rawStores = Array.isArray(data) ? data : (data.stores || []);
     stores = rawStores.map(s => ({
       ...s,
-      image: s.image || STORE_IMAGES[s.id] || ""
+      image: s.image || s.photoUrl || STORE_IMAGES[s.id] || ""
     }));
     usingSample = false;
 
@@ -359,7 +367,7 @@ function storeCard(s, idx = 0) {
         <div class="crowd-meter">
           <div class="crowd-top">
             <span class="crowd-label">${esc(LABEL[lv])} crowd</span>
-            <span class="crowd-sub">${lv === "small" ? "Best to visit" : lv === "medium" ? "Moderate" : "Peak traffic"}</span>
+            <span class="crowd-sub">${lv === "small" ? "Best to visit" : (lv === "medium" || lv === "average") ? "Moderate" : "Peak traffic"}</span>
           </div>
           <div class="progress-track" role="progressbar" aria-label="${esc(LABEL[lv])} crowd level">
             <div class="progress-fill"></div>
@@ -726,7 +734,7 @@ function viewStoreDetail(id) {
           </div>
           <div class="chart">
             ${series.map(pt => {
-              const pLv = LABEL[pt.level] ? pt.level : "none";
+              const pLv = normLevel(pt.level);
               const hr = hourLabel(new Date(pt.timestamp).getHours());
               return `<div class="b lv-${pLv}" style="height:${BAR_HEIGHT[pLv]}%" title="${hr}: ${LABEL[pLv]}"></div>`;
             }).join("")}

@@ -311,7 +311,7 @@ async function loadData(forceToast = false) {
     const rawStores = Array.isArray(data) ? data : (data.stores || []);
     stores = rawStores.map(s => ({
       ...s,
-      image: s.image || s.photoUrl || STORE_IMAGES[s.id] || ""
+      image: s.image || STORE_IMAGES[s.id] || s.photoUrl || ""
     }));
     usingSample = false;
 

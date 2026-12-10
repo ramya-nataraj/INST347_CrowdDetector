@@ -17,7 +17,7 @@ from . import db
 from .cameras import CAMERAS
 from .classifier import classify_frame
 from .snapshot import grab_snapshot
-from .storage import upload_frame
+from .storage import delete_old_frames, upload_frame
 
 
 def _stale_limit_minutes() -> float:
@@ -45,6 +45,12 @@ def capture_store(store_id: str, camera: dict, save: bool = True) -> dict:
         frame = upload_frame(store_id, image, now)
         frame["imageHash"] = image_hash
         reading = db.save_result(store_id, result, frame, now)
+        try:
+            removed = delete_old_frames(store_id, frame["imageBlob"])
+            if removed:
+                logging.info("Deleted %d old frame(s) for %s", removed, store_id)
+        except Exception as exc:  # cleanup failing should never break a capture
+            logging.warning("Could not delete old frames for %s: %s", store_id, exc)
         return {"storeId": store_id, "status": "ok", "imageAgeMinutes": age_minutes, **reading}
 
     except Exception as exc:  # any failure: keep last value, mark it stale, move on

@@ -28,8 +28,8 @@ from .prompt import SYSTEM_PROMPT, build_user_content
 
 LEVELS = ("small", "medium", "large")
 LEVEL_ALIASES = {"average": "medium", "moderate": "medium", "low": "small", "high": "large"}
-# Same mapping the frontend's mock data uses (data/mock-data.json -> levelToPct).
-LEVEL_TO_PCT = {"small": 20, "medium": 50, "large": 85}
+# Team capacity mapping (same as backend/pipeline_helpers.py -> map_crowd_to_percent).
+LEVEL_TO_PCT = {"small": 25, "medium": 55, "large": 90}
 
 VEHICLE_LABELS = {"vehicle", "land vehicle", "car", "truck", "bus", "van",
                   "taxi", "motorcycle", "suv", "pickup truck"}

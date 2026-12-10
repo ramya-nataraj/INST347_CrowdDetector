@@ -1,7 +1,12 @@
+import base64
 import logging
 import os
 from pathlib import Path
+import subprocess
 from typing import Any
+import urllib.request
+
+from openai import AzureOpenAI
 
 
 def map_crowd_to_percent(crowd_signal: Any) -> int:
@@ -59,3 +64,68 @@ def cleanup_temp_image(file_path: str | os.PathLike) -> bool:
     except OSError as exc:
         logging.error("Failed to delete temp image '%s': %s", target, exc)
         return False
+
+
+def capture_camera_frame(stream_url: str, output_path: Path) -> None:
+    """Save a snapshot from a direct image URL or capture 1 frame via ffmpeg."""
+    clean_url = stream_url.lower().split("?")[0]
+    if clean_url.endswith((".jpg", ".jpeg", ".png", ".webp")):
+        urllib.request.urlretrieve(stream_url, output_path)
+        return
+
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            stream_url,
+            "-vframes",
+            "1",
+            "-q:v",
+            "2",
+            str(output_path),
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        timeout=15,
+        check=True,
+    )
+
+
+def classify_crowd_image(client: AzureOpenAI, deployment: str, image_path: Path) -> str:
+    """Classify crowd density as 'small', 'average', or 'large' using Azure OpenAI Vision."""
+    encoded_image = base64.b64encode(image_path.read_bytes()).decode("utf-8")
+
+    response = client.chat.completions.create(
+        model=deployment,
+        messages=[
+            {
+                "role": "system",
+                "content": (
+                    "You are a retail crowd analysis assistant. Classify the crowd density "
+                    "in the image strictly as one word: small, average, or large."
+                ),
+            },
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Classify the crowd density in this store frame as small, average, or large.",
+                    },
+                    {
+                        "type": "image_url",
+                        "image_url": {"url": f"data:image/jpeg;base64,{encoded_image}"},
+                    },
+                ],
+            },
+        ],
+        max_tokens=10,
+    )
+
+    label = (response.choices[0].message.content or "").strip().lower().rstrip(".")
+    if label == "medium":
+        return "average"
+    if label in {"small", "average", "large"}:
+        return label
+    raise ValueError(f"Unexpected crowd classification label: '{label}'")

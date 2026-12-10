@@ -18,7 +18,7 @@ const LEVEL_DESC = {
   none: "Awaiting camera snapshot"
 };
 const ADVICE = {
-  small: "Great time to visit! Parking lots are open and checkout lines are moving smoothly.",
+  small: "Great time to visit! Parking lots look open right now.",
   medium: "Moderate activity right now. Allow a few extra minutes for parking near main entrances.",
   average: "Moderate activity right now. Allow a few extra minutes for parking near main entrances.",
   large: "Peak crowd levels detected. Visiting between 8 AM – 10 AM or checking a quieter location is recommended.",
@@ -146,6 +146,8 @@ const normLevel = raw => {
 };
 const getLevel = s => normLevel(s?.latest?.level);
 
+const snapshotUrl = s => s?.latest?.imageUrl || "";
+
 
 const cityState = address => {
   const parts = String(address || "").split(",").map(s => s.trim());
@@ -249,6 +251,21 @@ function openStoreModal(id) {
         <div class="progress-track"><div class="progress-fill"></div></div>
         <p class="advice">${esc(ADVICE[lv])}</p>
       </div>
+
+            ${snapshotUrl(s) ? `
+        <div class="modal-box">
+          <div class="panelhead">
+            <h3>📷 Latest camera view</h3>
+            <span class="small">${s.latest?.updatedAt ? esc(clock(s.latest.updatedAt)) : ""}</span>
+          </div>
+          <img src="${esc(snapshotUrl(s))}" alt="Latest camera snapshot of ${esc(s.name)}"
+               style="width:100%;border-radius:12px;display:block"
+               onerror="this.closest('.modal-box').remove()">
+          ${s.latest?.vehicleCount != null ? `
+            <p class="small" style="margin-top:8px">
+              AI detected ${esc(s.latest.vehicleCount)} vehicles · ${esc(s.latest.peopleCount ?? 0)} people
+            </p>` : ""}
+        </div>` : ""}
 
       <div class="modal-grid">
         <div class="modal-box">
@@ -593,7 +610,7 @@ function viewHome() {
           <ul class="privacy-list">
             <li>Classifies activity into Low, Moderate, or High tiers.</li>
             <li>No facial recognition or indoor head counts.</li>
-            <li>Snapshots are discarded immediately after processing.</li>
+            <li>Snapshots are stored privately and shown only as the latest view.</li>
           </ul>
           <a class="link" href="#/about">Read full methodology &amp; privacy →</a>
         </section>
@@ -785,7 +802,7 @@ function viewAbout() {
     <div class="steps">
       <div class="step glass"><div class="num">1</div><h3>Public Camera Snapshots</h3><p class="small">Periodic snapshots are fetched from public traffic and exterior parking-lot feeds.</p></div>
       <div class="step glass"><div class="num">2</div><h3>AI Classification</h3><p class="small">Our Azure pipeline classifies outdoor vehicle and pedestrian density into three clear tiers.</p></div>
-      <div class="step glass"><div class="num">3</div><h3>Immediate Disposal</h3><p class="small">Raw camera images are discarded immediately after classification—never stored or archived.</p></div>
+      <div class="step glass"><div class="num">3</div><h3>Private Storage</h3><p class="small">Camera frames are saved privately in Azure Blob Storage and shared through short-lived links.</p></div>
       <div class="step glass"><div class="num">4</div><h3>Plan Your Trip</h3><p class="small">Compare locations and pick quieter shopping windows before driving out.</p></div>
     </div>
     <section class="panel glass">

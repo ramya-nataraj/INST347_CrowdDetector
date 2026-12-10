@@ -5,8 +5,8 @@ Frames go to a private container (default "camera-frames") as
 and we return the blob name plus a short-lived read-only link (SAS URL) the
 website can use to show the latest image without the container being public.
 
-Privacy: set a lifecycle rule on the storage account to delete frames after
-1 day (see README), so camera images don't pile up.
+Privacy: after each successful capture, older frames for that store are
+deleted, so only the newest snapshot per store is kept.
 
 App settings: BLOB_CONNECTION_STRING (required), FRAMES_CONTAINER (optional),
 FRAME_LINK_HOURS (optional, default 2).
@@ -59,3 +59,21 @@ def upload_frame(store_id: str, image_bytes: bytes, captured_at: datetime) -> di
         image_url = f"{blob.url}?{sas}"
 
     return {"imageBlob": f"{container.container_name}/{blob_name}", "imageUrl": image_url}
+
+def delete_old_frames(store_id: str, keep_blob: str) -> int:
+    """Delete every frame for this store except the one we just saved.
+
+    keep_blob is the "imageBlob" value from upload_frame, e.g.
+    "camera-frames/national-harbor/20261210T200009Z.jpg".
+    Returns how many old frames were deleted.
+    """
+    container = _frames_container()
+    prefix = container.container_name + "/"
+    keep = keep_blob[len(prefix):] if keep_blob.startswith(prefix) else keep_blob
+
+    deleted = 0
+    for b in container.list_blobs(name_starts_with=f"{store_id}/"):
+        if b.name != keep:
+            container.delete_blob(b.name)
+            deleted += 1
+    return deleted

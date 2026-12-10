@@ -31,10 +31,12 @@ from pathlib import Path
 
 import azure.functions as func
 from best_time import bp as best_time_bp  # Ramya/Daanial: best-time endpoint
+from capture_function import bp as capture_bp
 from pipeline_helpers import cleanup_temp_image, map_crowd_to_percent  # Ramya: AI pipeline
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
 app.register_functions(best_time_bp)
+app.register_functions(capture_bp)
 
 # ---------- settings ----------
 COSMOS_CONN = os.environ.get("COSMOS_CONNECTION_STRING")

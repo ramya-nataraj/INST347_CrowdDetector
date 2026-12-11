@@ -35,3 +35,21 @@ If the model returns a level but no %, we use the team's default: small = 25%, m
 "average" from the model is treated as "medium" to match the website.
 
 Code: `backend/crowd/prompt.py` (rules given to the model) and `backend/crowd/classifier.py` (`LEVEL_TO_PCT`, validation).
+
+## How to run it locally
+1. Clone the repo: `git clone https://github.com/ramya-nataraj/INST347_CrowdDetector.git`
+2. Go into the backend: `cd backend`
+3. Create and activate a virtual environment:
+   `python3 -m venv .venv && source .venv/bin/activate`
+4. Install packages: `pip install -r requirements.txt`
+5. Create `backend/local.settings.json` with these settings (values from the Azure portal):
+   `COSMOS_CONNECTION_STRING`, `BLOB_CONNECTION_STRING`, `AZURE_OPENAI_ENDPOINT`,
+   `AZURE_OPENAI_KEY`, `AZURE_OPENAI_DEPLOYMENT`. See `backend/crowd/README.md` for details.
+6. Seed the database (from the repo root): `npm install && npm run seed`
+7. Start the API: `func start`, then open `http://localhost:7071/api/stores`
+8. Open `frontend/index.html` in a browser to view the site.
+
+## Deployment
+Pushing to `main` deploys automatically with GitHub Actions:
+- `backend/` → Azure Function App (`funcapp-crowddetector`)
+- `frontend/` → Azure Web App (`holiday-tracker-webapp`)

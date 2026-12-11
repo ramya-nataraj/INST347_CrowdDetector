@@ -860,12 +860,14 @@ function render(force = false) {
   const page = $("page");
   page.classList.remove("in");
 
-  if (!azureUser || route === "login") {
-    page.innerHTML = viewLogin();
-    void page.offsetWidth;
-    page.classList.add("in");
-    return;
-  }
+  document.body.classList.toggle("logged-out", !azureUser);
+
+if (!azureUser || route === "login") {
+  page.innerHTML = viewLogin();
+  void page.offsetWidth;
+  page.classList.add("in");
+  return;
+}
 
   if (route === "stores") page.innerHTML = viewStores();
   else if (route === "saved") page.innerHTML = viewSaved();

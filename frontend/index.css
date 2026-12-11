@@ -35,6 +35,11 @@ body {
   background-attachment: fixed;
 }
 
+body.logged-out .nav,
+body.logged-out #q {
+  display: none;
+}
+
 .snow-bg {
   position: fixed;
   inset: 0;
